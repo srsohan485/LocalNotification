@@ -1,0 +1,26 @@
+import Flutter
+import UIKit
+
+//add this...
+import flutter_local_notification
+
+@main
+@objc class AppDelegate: FlutterAppDelegate {
+  override func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+  ) -> Bool {
+
+  //add this...
+  FlutterLocalNotificationsPlugin.setPluginRegistrantCallback { (registry) in
+  GeneratedPluginRegistrant.register(with: registry)
+
+    GeneratedPluginRegistrant.register(with: self)
+
+    //add this...
+    FlutterLocalNotificationsPlugin.setPluginRegistrantCallback { (registry) in
+    GeneratedPluginRegistrant.register(with: registry)
+
+    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+}
